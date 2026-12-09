@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한량을 꿈꾸는 너구리, 이도훈</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Gowun Dodum (한옥/여유 감성) & Jua (친근하고 둥근 포인트 폰트) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Gowun Dodum"', 'sans-serif'],
+                        display: ['"Jua"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF6F0',
+                        sand: '#EFE6D8',
+                        wood: {
+                            light: '#D4B996',
+                            DEFAULT: '#9C7A54',
+                            dark: '#5C4033',
+                        },
+                        forest: {
+                            light: '#A3B18A',
+                            DEFAULT: '#588157',
+                            dark: '#3A5A40',
+                        },
+                        raccoon: {
+                        fur: '#7F7979',
+                        dark: '#232021',
+                        belly: '#E5DFD9'
+                    },
+                    grape: {
+                        light: '#9D75CB',
+                        DEFAULT: '#6B3FA0',
+                        dark: '#4A2574'
+                    }
+                },
+                animation: {
+                    'float': 'float 4s ease-in-out infinite',
+                    'sway': 'sway 5s ease-in-out infinite',
+                    'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    'spin-pen': 'spinPen 0.8s cubic-bezier(0.22, 1, 0.36, 1)',
+                },
+                keyframes: {
+                    float: {
+                        '0%, 100%': { transform: 'translateY(0px)' },
+                        '50%': { transform: 'translateY(-10px)' },
+                    },
+                    sway: {
+                        '0%, 100%': { transform: 'rotate(-3deg)' },
+                        '50%': { transform: 'rotate(3deg)' },
+                    },
+                    spinPen: {
+                        '0%': { transform: 'rotate(0deg) scale(1)' },
+                        '50%': { transform: 'rotate(540deg) scale(1.2)' },
+                        '100%': { transform: 'rotate(1080deg) scale(1)' },
+                    }
+                }
+            }
+        }
+    }
+    </script>
+    <style>
+        /* 부드러운 스크롤 및 기본 배경 패턴 */
+        html {
+            scroll-behavior: smooth;
+            background-color: #FAF6F0;
+            color: #3D3B3C;
+        }
+        
+        /* 은은한 한지/종이 질감 느낌의 도트 패턴 */
+        .bg-hanji {
+            background-image: radial-gradient(#D4B996 0.75px, transparent 0.75px);
+            background-size: 20px 20px;
+        }
+
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4B996;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9C7A54;
+        }
+
+        /* 말풍선 꼬리 */
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #FFFFFF transparent transparent transparent;
+        }
+    </style>
+</head>
+<body class="bg-cream bg-hanji min-h-screen flex flex-col justify-between selection:bg-forest-light selection:text-white">
+
+    <!-- 상단 내비게이션 바 -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-wood-light/30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="text-2xl transition-transform duration-300 group-hover:rotate-12">🦝</span>
+                <span class="font-display text-xl sm:text-2xl text-wood-dark tracking-wide">너구리 이도훈</span>
+            </a>
+            <nav class="flex gap-1.5 sm:gap-5 text-xs sm:text-base font-bold text-wood-dark">
+                <a href="#profile" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-sand transition-colors">신상명세</a>
+                <a href="#wisdom" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-sand transition-colors">한량처방전</a>
+                <a href="#routine" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-sand transition-colors">여유도감</a>
+                <a href="#vision" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-sand transition-colors">목표&꿈</a>
+                <a href="#feed" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-forest text-white hover:bg-forest-dark transition-colors shadow-sm">여유충전</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16 sm:space-y-24 w-full">
+
+        <!-- 1. 히어로 섹션: 여유로운 인사말과 진한 다크서클 SVG 너구리 캐릭터 -->
+        <section class="relative bg-gradient-to-b from-sand/80 to-cream rounded-3xl p-6 sm:p-12 border-2 border-wood-light/40 shadow-lg overflow-hidden text-center">
+            <!-- 배경 장식 구름 (SVG) -->
+            <svg class="absolute top-6 left-6 w-20 sm:w-28 text-white/80 animate-float" viewBox="0 0 100 60" fill="currentColor">
+                <path d="M25,50 C11.2,50 0,38.8 0,25 C0,12.5 9.2,2.1 21.2,0.3 C26.6,-0.5 32.1,0.5 36.8,3.2 C43.5,-1.2 52.4,-1.1 59.1,3.5 C65.8,8.1 69.1,16.2 67.5,24.2 C78.5,25.5 87,34.8 87,46 C87,48.2 86.7,50 86.2,50 L25,50 Z"/>
+            </svg>
+            <svg class="absolute top-12 right-8 w-16 sm:w-24 text-white/70 animate-float" style="animation-delay: 1.5s;" viewBox="0 0 100 60" fill="currentColor">
+                <path d="M25,50 C11.2,50 0,38.8 0,25 C0,12.5 9.2,2.1 21.2,0.3 C26.6,-0.5 32.1,0.5 36.8,3.2 C43.5,-1.2 52.4,-1.1 59.1,3.5 C65.8,8.1 69.1,16.2 67.5,24.2 C78.5,25.5 87,34.8 87,46 C87,48.2 86.7,50 86.2,50 L25,50 Z"/>
+            </svg>
+
+            <!-- 상단 한량 철학 배지 -->
+            <div class="inline-flex items-center gap-2 bg-white/95 px-4 py-1.5 rounded-full border border-wood-light text-wood-dark text-sm font-bold mb-6 shadow-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-forest animate-ping"></span>
+                <span>한량 철학: "지금을 즐기자" 🍃</span>
+            </div>
+
+            <!-- 메인 타이틀 -->
+            <h1 class="font-display text-3xl sm:text-5xl md:text-6xl text-wood-dark leading-tight mb-4">
+                "반갑다, 진한 다크서클을 품은<br class="hidden sm:inline" /> 
+                <span class="text-forest-dark underline decoration-wood-light decoration-wavy underline-offset-8">너구리 이도훈</span>이다."
+            </h1>
+            <p class="text-base sm:text-xl text-wood max-w-2xl mx-auto mb-6 leading-relaxed">
+                고등학교 2학년의 바쁜 일상 속에서도 내 영혼은 언제나 <strong class="text-wood-dark">우리 집 침대</strong> 위에 있다.<br />
+                달콤한 <strong class="text-grape">포도</strong> 한 알과 함께 오늘의 여유를 만끽하는 미래의 시골 한량!
+            </p>
+
+            <!-- 키워드 태그 모음 -->
+            <div class="flex flex-wrap justify-center gap-2 mb-6">
+                <span class="px-3.5 py-1 rounded-full bg-wood-dark text-cream text-xs sm:text-sm font-bold shadow-sm">🦝 다크서클 너구리</span>
+                <span class="px-3.5 py-1 rounded-full bg-white text-wood-dark border border-wood-light text-xs sm:text-sm font-bold shadow-sm">🛏️ 성지: 우리 집 침대</span>
+                <span class="px-3.5 py-1 rounded-full bg-grape/10 text-grape-dark border border-grape/30 text-xs sm:text-sm font-bold shadow-sm">🍇 소울푸드: 포도</span>
+            </div>
+
+            <!-- 커스텀 SVG 너구리 캐릭터 (진한 다크서클 강조 버전) -->
+            <div class="relative w-52 h-52 sm:w-60 sm:h-60 mx-auto my-6 animate-sway cursor-pointer select-none" onclick="triggerHeroRaccoonTalk()" title="다크서클 너구리를 클릭해보세요!">
+                <!-- 말풍선 -->
+                <div id="hero-bubble" class="speech-bubble absolute -top-11 left-1/2 -translate-x-1/2 bg-white px-4 py-2 rounded-2xl shadow-md border border-wood-light/60 text-xs sm:text-sm font-bold text-wood-dark whitespace-nowrap transition-all duration-300 z-20">
+                    어제 늦게 자서 진해진 거 아님, 원래 이럼 🦝
+                </div>
+                
+                <!-- 너구리 일러스트 SVG -->
+                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                    <!-- 꼬리 (줄무늬) -->
+                    <g transform="translate(135, 125) rotate(25)">
+                        <ellipse cx="25" cy="15" rx="30" ry="16" fill="#7F7979"/>
+                        <path d="M12,1 Q18,15 12,29" stroke="#232021" stroke-width="5.5" fill="none"/>
+                        <path d="M26,0 Q32,15 26,30" stroke="#232021" stroke-width="5.5" fill="none"/>
+                        <path d="M40,3 Q45,15 40,27" stroke="#232021" stroke-width="5.5" fill="none"/>
+                    </g>
+                    <!-- 몸통 -->
+                    <ellipse cx="100" cy="145" rx="45" ry="40" fill="#7F7979"/>
+                    <ellipse cx="100" cy="148" rx="30" ry="28" fill="#E5DFD9"/>
+                    <!-- 왼팔/오른팔 -->
+                    <ellipse cx="62" cy="140" rx="12" ry="20" transform="rotate(20 62 140)" fill="#5E5858"/>
+                    <ellipse cx="138" cy="140" rx="12" ry="20" transform="rotate(-20 138 140)" fill="#5E5858"/>
+                    <!-- 귀 -->
+                    <circle cx="62" cy="62" r="16" fill="#7F7979"/>
+                    <circle cx="62" cy="62" r="9" fill="#E5DFD9"/>
+                    <circle cx="138" cy="62" r="16" fill="#7F7979"/>
+                    <circle cx="138" cy="62" r="9" fill="#E5DFD9"/>
+                    <!-- 얼굴 윤곽 -->
+                    <ellipse cx="100" cy="95" rx="52" ry="42" fill="#7F7979"/>
+                    <!-- 볼 하얀 털 -->
+                    <path d="M52,102 Q75,128 100,115 Q125,128 148,102 Q145,128 100,134 Q55,128 52,102 Z" fill="#E5DFD9"/>
+                    
+                    <!-- 진하고 선명한 너구리 다크서클 (안대 무늬 + 눈 밑 음영 강조) -->
+                    <g id="raccoon-dark-circles" class="transition-opacity duration-500">
+                        <ellipse cx="77" cy="93" rx="20" ry="15" transform="rotate(-12 77 93)" fill="#1E1B1C"/>
+                        <ellipse cx="123" cy="93" rx="20" ry="15" transform="rotate(12 123 93)" fill="#1E1B1C"/>
+                        <!-- 눈 밑 다크서클 강조 라인 -->
+                        <path d="M64,99 Q77,108 90,99" stroke="#110F10" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path d="M110,99 Q123,108 136,99" stroke="#110F10" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- 눈 (여유롭게 감은 반달 눈) -->
+                    <path d="M69,91 Q77,84 85,91" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    <path d="M115,91 Q123,84 131,91" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    
+                    <!-- 코와 입 -->
+                    <ellipse cx="100" cy="106" rx="7" ry="5" fill="#1E1B1C"/>
+                    <path d="M93,114 Q100,120 107,114" stroke="#3D3B3C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    
+                    <!-- 머리 위 나뭇잎 (변신/힐링 아이템) -->
+                    <g transform="translate(95, 42) rotate(-15)">
+                        <path d="M0,10 Q15,-10 35,5 Q15,20 0,10 Z" fill="#588157"/>
+                        <path d="M0,10 L25,6" stroke="#A3B18A" stroke-width="1.5"/>
+                    </g>
+                    <!-- 발 -->
+                    <ellipse cx="78" cy="182" rx="14" ry="8" fill="#232021"/>
+                    <ellipse cx="122" cy="182" rx="14" ry="8" fill="#232021"/>
+                </svg>
+                <p class="text-xs text-wood mt-1 font-bold">👆 너구리를 눌러 한마디 들어보기</p>
+            </div>
+
+            <!-- 하단 CTA 버튼 -->
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
+                <a href="#wisdom" class="px-6 py-3 rounded-2xl bg-wood-dark text-cream font-bold hover:bg-wood transition-all shadow-md hover:-translate-y-0.5">
+                    📜 오늘의 한량 처방전 (30종)
+                </a>
+                <a href="#feed" class="px-6 py-3 rounded-2xl bg-white text-wood-dark border-2 border-wood-light font-bold hover:bg-sand transition-all shadow-sm hover:-translate-y-0.5">
+                    🍇 포도 주고 여유 충전하기
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. 프로필 카드 섹션: 신상명세서 -->
+        <section id="profile" class="scroll-mt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-3xl">🪪</span>
+                <h2 class="font-display text-2xl sm:text-3xl text-wood-dark">너구리 신상명세서</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 기본 정보 카드 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-wood-light/40 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-xl bg-sand text-wood-dark text-xs font-bold mb-3">기본 인적사항</div>
+                        <h3 class="font-display text-2xl text-wood-dark mb-4">이도훈 (Lee Do-hoon)</h3>
+                        <ul class="space-y-3 text-sm sm:text-base">
+                            <li class="flex justify-between border-b border-sand pb-2">
+                                <span class="text-wood font-bold">소속 및 학년</span>
+                                <span class="font-bold text-wood-dark">고등학교 2학년 🎒</span>
+                            </li>
+                            <li class="flex justify-between border-b border-sand pb-2">
+                                <span class="text-wood font-bold">반 공식 별명</span>
+                                <span class="font-bold text-forest-dark">너구리 (다크서클) 🦝</span>
+                            </li>
+                            <li class="flex justify-between border-b border-sand pb-2">
+                                <span class="text-wood font-bold">한량 철학</span>
+                                <span class="font-bold text-wood-dark">지금을 즐기자 ✨</span>
+                            </li>
+                            <li class="flex justify-between border-b border-sand pb-2">
+                                <span class="text-wood font-bold">최애 간식</span>
+                                <span class="font-bold text-grape-dark">달콤한 포도 🍇</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span class="text-wood font-bold">최고의 성지</span>
+                                <span class="font-bold text-forest-dark">우리 집 침대 🛏️</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-dashed border-wood-light text-xs text-wood text-center">
+                        * 특이사항: 눈 밑 다크서클은 피곤함이 아닌 한량의 훈장임
+                    </div>
+                </div>
+
+                <!-- 별명 유래 및 성격 카드 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-wood-light/40 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-xl bg-forest-light/30 text-forest-dark text-xs font-bold mb-3">별명 탄생 비화</div>
+                        <h3 class="font-display text-2xl text-wood-dark mb-3">왜 '너구리'로 불릴까?</h3>
+                        <p class="text-wood-dark leading-relaxed text-sm sm:text-base mb-4">
+                            결정적인 이유는 바로 <strong class="text-wood-dark bg-sand px-1.5 py-0.5 rounded">진한 다크서클</strong> 때문이다! 밤새 무언가를 해서라기보다, 그냥 타고난 깊고 그윽한 눈 밑 음영 덕분에 반 친구들 사이에서 자연스럽게 '너구리'로 통하게 되었다.<br><br>
+                            게다가 조급함 없이 느긋하게 자기만의 페이스를 즐기는 모습까지 더해져 이제는 이름보다 정겨운 공식 닉네임이 되었다.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-cream rounded-full text-xs font-bold text-wood-dark border border-wood-light">#다크서클미남</span>
+                        <span class="px-3 py-1 bg-cream rounded-full text-xs font-bold text-wood-dark border border-wood-light">#지금을즐기자</span>
+                        <span class="px-3 py-1 bg-cream rounded-full text-xs font-bold text-wood-dark border border-wood-light">#침대물아일체</span>
+                    </div>
+                </div>
+
+                <!-- 한량 스탯(능력치) 카드 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-wood-light/40 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block px-3 py-1 rounded-xl bg-wood-light/30 text-wood-dark text-xs font-bold mb-3">너구리 능력치</div>
+                        <h3 class="font-display text-2xl text-wood-dark mb-4">한량 적성 지수</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>다크서클 농도 & 너구리 싱크로율</span>
+                                    <span class="text-wood-dark">100%</span>
+                                </div>
+                                <div class="w-full bg-sand rounded-full h-3 overflow-hidden">
+                                    <div class="bg-wood-dark h-3 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>침대 위 드러눕기 & 멍때리기</span>
+                                    <span class="text-forest-dark">98%</span>
+                                </div>
+                                <div class="w-full bg-sand rounded-full h-3 overflow-hidden">
+                                    <div class="bg-forest h-3 rounded-full" style="width: 98%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>현재 순간 즐기기 ('지금을 즐기자')</span>
+                                    <span class="text-forest-dark">95%</span>
+                                </div>
+                                <div class="w-full bg-sand rounded-full h-3 overflow-hidden">
+                                    <div class="bg-forest-light h-3 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>펜돌리기 숙련도 (수련 진행 중)</span>
+                                    <span class="text-grape-dark">68%</span>
+                                </div>
+                                <div class="w-full bg-sand rounded-full h-3 overflow-hidden">
+                                    <div class="bg-grape h-3 rounded-full" style="width: 68%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-xs text-wood text-right font-bold">판정: 미래의 적막한 시골 한량 예약 🌿</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 인터랙티브 섹션: 오늘의 한량 처방전 (30종 대폭 확장 + 복사 & 보관함) -->
+        <section id="wisdom" class="scroll-mt-20">
+            <div class="bg-wood-dark text-cream rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <!-- 장식용 한옥 창살 느낌 패턴 -->
+                <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+                    <svg width="220" height="220" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="10" y="10" width="80" height="80"/>
+                        <line x1="50" y1="10" x2="50" y2="90"/>
+                        <line x1="10" y1="50" x2="90" y2="50"/>
+                        <circle cx="50" cy="50" r="20"/>
+                    </svg>
+                </div>
+
+                <div class="max-w-3xl mx-auto text-center relative z-10">
+                    <span class="inline-block px-4 py-1 rounded-full bg-wood text-cream text-xs sm:text-sm font-bold mb-3">
+                        🌿 도훈 약방 · 총 30가지 맞춤 여유 어록 수록
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl mb-2">오늘의 한량 처방전</h2>
+                    <p class="text-cream/80 text-xs sm:text-sm mb-6">
+                        지치고 바쁜 하루, 다크서클 너구리가 건네는 30가지 여유 처방 중 하나를 뽑아보세요!
+                    </p>
+                    
+                    <!-- 처방전 카드 박스 -->
+                    <div class="bg-cream text-wood-dark rounded-2xl p-6 sm:p-8 shadow-inner mb-6 min-h-[175px] flex flex-col justify-center items-center transition-all duration-300 relative" id="quote-box">
+                        <div class="w-full flex justify-between items-center text-xs font-bold text-wood mb-3 border-b border-wood-light/40 pb-2">
+                            <span id="quote-number">처방전 No. 01 / 30</span>
+                            <span>조제사: 고2 너구리 이도훈 🦝</span>
+                        </div>
+                        <p id="quote-text" class="font-display text-xl sm:text-2xl md:text-3xl leading-relaxed mb-4 text-wood-dark break-keep">
+                            "지금을 즐기자! 내일의 걱정은 내일의 너구리에게 맡겨두면 그만이다."
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <span id="quote-tag" class="text-xs sm:text-sm font-bold text-forest-dark bg-forest-light/25 px-3 py-1 rounded-full">
+                                #지금을즐기자 #핵심철학
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 액션 버튼 그룹 -->
+                    <div class="flex flex-wrap justify-center items-center gap-3">
+                        <button onclick="generateNewQuote()" class="px-7 py-3.5 rounded-2xl bg-forest hover:bg-forest-light text-white font-display text-lg sm:text-xl transition-all shadow-lg active:scale-95 flex items-center gap-2 cursor-pointer">
+                            <span>🎲</span>
+                            <span>새로운 처방전 뽑기</span>
+                        </button>
+                        <button onclick="copyCurrentQuote()" class="px-5 py-3.5 rounded-2xl bg-wood hover:bg-wood-light text-cream hover:text-wood-dark font-bold text-sm sm:text-base transition-all shadow-md active:scale-95 flex items-center gap-1.5 cursor-pointer">
+                            <span>📋</span>
+                            <span>처방전 복사</span>
+                        </button>
+                        <button onclick="saveFavoriteQuote()" class="px-5 py-3.5 rounded-2xl bg-cream/15 hover:bg-cream/25 text-cream border border-cream/30 font-bold text-sm sm:text-base transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer">
+                            <span>⭐</span>
+                            <span>마음에 저장</span>
+                        </button>
+                    </div>
+
+                    <!-- 토스트 알림 메시지 (alert 대신 사용) -->
+                    <div id="wisdom-toast" class="mt-4 h-6 text-xs sm:text-sm font-bold text-forest-light opacity-0 transition-opacity duration-300">
+                        처방전이 클립보드에 복사되었습니다!
+                    </div>
+
+                    <!-- 저장된 나의 한량 처방전 보관함 -->
+                    <div id="saved-quotes-container" class="hidden mt-6 pt-6 border-t border-cream/20 text-left">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-display text-lg text-cream">⭐ 내가 찜한 한량 처방전 목록</h3>
+                            <button onclick="clearFavoriteQuotes()" class="text-xs text-cream/60 hover:text-cream underline cursor-pointer">전체 비우기</button>
+                        </div>
+                        <ul id="saved-quotes-list" class="space-y-2 text-sm">
+                            <!-- 저장된 문구가 여기에 추가됨 -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 도훈의 여유 루틴 & 취향 도감 -->
+        <section id="routine" class="scroll-mt-20">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="text-3xl">🛋️</span>
+                <h2 class="font-display text-2xl sm:text-3xl text-wood-dark">도훈의 5대 여유 루틴 & 취향 도감</h2>
+            </div>
+            <p class="text-wood text-sm sm:text-base mb-6">
+                각 여유 방법을 눌러보면 너구리 이도훈만의 솔직한 감상 코멘트를 볼 수 있습니다!
+            </p>
+
+            <!-- 5대 여유 루틴 인터랙티브 버튼 그리드 -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+                <button onclick="selectRoutine(0)" id="routine-btn-0" class="routine-btn p-4 rounded-2xl bg-forest text-white border-2 border-forest shadow-md transition-all flex flex-col items-center gap-2 cursor-pointer">
+                    <span class="text-3xl">💤</span>
+                    <span class="font-display text-base sm:text-lg">낮잠자기</span>
+                </button>
+                <button onclick="selectRoutine(1)" id="routine-btn-1" class="routine-btn p-4 rounded-2xl bg-white text-wood-dark border-2 border-wood-light/50 hover:bg-sand transition-all flex flex-col items-center gap-2 cursor-pointer">
+                    <span class="text-3xl">😶‍🌫️</span>
+                    <span class="font-display text-base sm:text-lg">멍때리기</span>
+                </button>
+                <button onclick="selectRoutine(2)" id="routine-btn-2" class="routine-btn p-4 rounded-2xl bg-white text-wood-dark border-2 border-wood-light/50 hover:bg-sand transition-all flex flex-col items-center gap-2 cursor-pointer">
+                    <span class="text-3xl">🎧</span>
+                    <span class="font-display text-base sm:text-lg">노래듣기</span>
+                </button>
+                <button onclick="selectRoutine(3)" id="routine-btn-3" class="routine-btn p-4 rounded-2xl bg-white text-wood-dark border-2 border-wood-light/50 hover:bg-sand transition-all flex flex-col items-center gap-2 cursor-pointer">
+                    <span class="text-3xl">🚶</span>
+                    <span class="font-display text-base sm:text-lg">산책하기</span>
+                </button>
+                <button onclick="selectRoutine(4)" id="routine-btn-4" class="routine-btn col-span-2 sm:col-span-1 p-4 rounded-2xl bg-white text-wood-dark border-2 border-wood-light/50 hover:bg-sand transition-all flex flex-col items-center gap-2 cursor-pointer">
+                    <span class="text-3xl">🛌</span>
+                    <span class="font-display text-base sm:text-lg">그냥 드러누워있기</span>
+                </button>
+            </div>
+
+            <!-- 선택된 여유 루틴 상세 코멘트 박스 -->
+            <div id="routine-detail-box" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-forest-light/60 shadow-md mb-8 transition-all">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span id="routine-icon" class="text-3xl">💤</span>
+                        <h3 id="routine-title" class="font-display text-2xl text-wood-dark">여유 비법 01. 낮잠자기</h3>
+                    </div>
+                    <span id="routine-level" class="inline-block px-3 py-1 rounded-full bg-forest-light/25 text-forest-dark text-xs font-bold self-start sm:self-auto">
+                        힐링 충전 효율: ★★★★★ (최상)
+                    </span>
+                </div>
+                <p id="routine-desc" class="text-wood-dark text-base sm:text-lg leading-relaxed">
+                    "세상에서 가장 합법적이고 평화로운 시간 여행. 눈을 감았다 뜨면 피로는 사라지고 상쾌함만 남는다. 단, 다크서클은 원래 진한 거라 낮잠을 자도 그대로인 게 함정!"
+                </p>
+            </div>
+
+            <!-- 최애 간식 '포도' & 최고 안식처 '우리 집 침대' 특별 소개 카드 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 소울푸드: 포도 -->
+                <div class="bg-gradient-to-br from-white to-grape/10 rounded-3xl p-6 sm:p-8 border-2 border-grape/30 shadow-md flex items-start gap-4">
+                    <div class="text-4xl sm:text-5xl bg-white p-3 rounded-2xl shadow-sm border border-grape/20">🍇</div>
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-grape/15 text-grape-dark text-xs font-bold mb-2">너구리의 소울 푸드</span>
+                        <h3 class="font-display text-xl sm:text-2xl text-wood-dark mb-2">달콤상큼한 포도</h3>
+                        <p class="text-wood-dark text-sm sm:text-base leading-relaxed">
+                            한 알씩 톡톡 떼어먹는 재미와 입안 가득 퍼지는 달콤함이 일품인 최애 간식! 여유롭게 누워서 포도를 먹고 있으면 신선놀음이 따로 없다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 마음의 성지: 우리 집 침대 -->
+                <div class="bg-gradient-to-br from-white to-sand rounded-3xl p-6 sm:p-8 border-2 border-wood-light/60 shadow-md flex items-start gap-4">
+                    <div class="text-4xl sm:text-5xl bg-white p-3 rounded-2xl shadow-sm border border-wood-light/40">🛏️</div>
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-wood-light/30 text-wood-dark text-xs font-bold mb-2">지구상 가장 안전한 성지</span>
+                        <h3 class="font-display text-xl sm:text-2xl text-wood-dark mb-2">우리 집 침대</h3>
+                        <p class="text-wood-dark text-sm sm:text-base leading-relaxed">
+                            이도훈의 마음이 가장 편안해지는 절대 안식처. 이불 속으로 들어가는 순간 바깥세상의 모든 소음이 차단되며 진정한 '한량 모드'가 활성화된다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 현실 목표(펜돌리기) vs 미래 한량의 꿈(적막한 시골에서 햇볕 쬐기) -->
+        <section id="vision" class="scroll-mt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-3xl">🧭</span>
+                <h2 class="font-display text-2xl sm:text-3xl text-wood-dark">고2의 소소한 목표 & 미래의 한량 비전</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 현실 목표: 펜돌리기 마스터하기 (인터랙티브 연습장 포함) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-wood-light/60 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-wood-dark text-cream text-xs font-bold">PRESENT · 고2 현실 목표</span>
+                            <span class="text-2xl">🖊️</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl text-wood-dark mb-3">펜돌리기 마스터하기</h3>
+                        <p class="text-wood-dark text-sm sm:text-base leading-relaxed mb-6">
+                            거창한 스펙보다 지금 내 손끝의 짜릿한 성취감이 중요하다! 쉬는 시간이나 멍때릴 때마다 펜을 돌리며 손가락의 감각을 익히는 중. 완벽한 무한 콤보를 성공하는 그날까지 수련은 계속된다.
+                        </p>
+                    </div>
+
+                    <!-- 미니 인터랙티브: 펜돌리기 도전하기 -->
+                    <div class="bg-cream rounded-2xl p-5 border border-wood-light/50 text-center">
+                        <div class="my-2 flex justify-center items-center h-14">
+                            <span id="spinning-pen" class="text-4xl inline-block transition-transform">🖊️</span>
+                        </div>
+                        <p id="pen-result-msg" class="text-sm font-bold text-wood-dark mb-3 min-h-[20px]">
+                            버튼을 눌러 도훈이의 펜돌리기 실력을 시험해보세요!
+                        </p>
+                        <button onclick="tryPenSpin()" class="px-5 py-2.5 rounded-xl bg-wood-dark hover:bg-wood text-cream font-bold text-sm transition-all active:scale-95 shadow-sm cursor-pointer">
+                            🔄 펜돌리기 한 바퀴 도전!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 미래 한량의 꿈: 적막한 시골에서 햇볕 쬐는 한량 -->
+                <div class="bg-gradient-to-b from-forest-light/20 to-cream rounded-3xl p-6 sm:p-8 border-2 border-forest-light shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-forest text-white text-xs font-bold">FUTURE · 궁극의 한량 비전</span>
+                            <span class="text-2xl">☀️</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl text-forest-dark mb-3">적막한 시골에서 햇볕 쬐는 한량</h3>
+                        <p class="text-wood-dark text-sm sm:text-base leading-relaxed mb-6">
+                            자동차 경적 소리도, 재촉하는 알람 소리도 없는 고요하고 적막한 시골 마을. 나무 툇마루에 걸터앉아 따뜻한 햇볕을 쬐며 바람 소리와 새소리를 배경음악 삼아 살아가는 것이 나의 최종 꿈이다.
+                        </p>
+                    </div>
+
+                    <!-- 미래 한량 라이프 체크리스트 -->
+                    <div class="bg-white/90 rounded-2xl p-5 border border-forest-light/40 space-y-2.5">
+                        <p class="font-display text-base text-forest-dark mb-1">🏡 시골 한량 라이프 필수 조건</p>
+                        <div class="flex items-center gap-2 text-sm text-wood-dark">
+                            <span class="text-forest font-bold">✔</span>
+                            <span>적막한 시골집 툇마루에서 햇볕 쬐며 멍때리기</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-wood-dark">
+                            <span class="text-forest font-bold">✔</span>
+                            <span>마당 포도나무에서 직접 딴 포도 한 송이 먹기</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-wood-dark">
+                            <span class="text-forest font-bold">✔</span>
+                            <span>졸리면 언제든 푹신한 침대에 드러눕기</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 인터랙티브 게임/체험 섹션: 너구리에게 여유 충전해주기 (사용자 취향 아이템 반영) -->
+        <section id="feed" class="scroll-mt-20">
+            <div class="bg-gradient-to-br from-sand via-cream to-sand rounded-3xl p-6 sm:p-10 border-2 border-wood-light shadow-lg text-center">
+                <span class="inline-block px-4 py-1 rounded-full bg-white text-wood-dark text-xs sm:text-sm font-bold mb-2 shadow-sm">
+                    🎮 인터랙티브 힐링 존
+                </span>
+                <h2 class="font-display text-2xl sm:text-4xl text-wood-dark mb-2">너구리 도훈이에게 여유 충전해주기</h2>
+                <p class="text-wood text-sm sm:text-base mb-8">
+                    도훈이가 좋아하는 최애 아이템들을 눌러 여유 게이지를 100%로 채워주세요!<br class="hidden sm:inline" />
+                    (여유가 100% 차오르면 진했던 다크서클도 살짝 연해집니다!)
+                </p>
+
+                <!-- 여유 게이지 바 -->
+                <div class="max-w-xl mx-auto mb-6">
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="font-bold text-wood-dark text-sm sm:text-base">현재 여유 충전량</span>
+                        <span id="happiness-score" class="font-display text-2xl sm:text-3xl text-forest-dark">50%</span>
+                    </div>
+                    <div class="w-full bg-white rounded-full h-6 p-1 border border-wood-light shadow-inner">
+                        <div id="happiness-bar" class="bg-gradient-to-r from-forest-light to-forest h-full rounded-full transition-all duration-500 flex items-center justify-end pr-2" style="width: 50%">
+                            <span class="text-xs text-white font-bold">🦝</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 너구리 상태 반응 메시지 박스 -->
+                <div id="feed-reaction" class="max-w-xl mx-auto bg-white/95 rounded-2xl p-4 mb-8 border border-wood-light/50 shadow-sm min-h-[76px] flex items-center justify-center">
+                    <p class="font-bold text-wood-dark text-base sm:text-lg">
+                        "음~ 아직 우리 집 침대가 좀 그리운데? 포도나 낮잠 좀 챙겨줄래?"
+                    </p>
+                </div>
+
+                <!-- 도훈 맞춤형 여유 선물 버튼 5종 그리드 -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-4xl mx-auto">
+                    <button onclick="feedRaccoon('달콤한 포도', 15, '톡톡 터지는 포도 과즙 최고! 역시 간식은 포도가 진리지~ 🍇')" class="p-4 bg-white hover:bg-grape hover:text-white rounded-2xl border-2 border-wood-light/50 shadow-sm transition-all active:scale-95 flex flex-col items-center gap-1.5 group cursor-pointer">
+                        <span class="text-3xl group-hover:scale-110 transition-transform">🍇</span>
+                        <span class="font-bold text-sm">달콤한 포도</span>
+                        <span class="text-xs opacity-75">+15% 여유</span>
+                    </button>
+
+                    <button onclick="feedRaccoon('우리 집 침대', 25, '아아... 여기가 바로 극락이자 천국이다. 이불 밖은 위험해! 🛏️')" class="p-4 bg-white hover:bg-forest hover:text-white rounded-2xl border-2 border-wood-light/50 shadow-sm transition-all active:scale-95 flex flex-col items-center gap-1.5 group cursor-pointer">
+                        <span class="text-3xl group-hover:scale-110 transition-transform">🛏️</span>
+                        <span class="font-bold text-sm">우리 집 침대</span>
+                        <span class="text-xs opacity-75">+25% 여유</span>
+                    </button>
+
+                    <button onclick="feedRaccoon('이어폰 노래듣기', 15, '좋아하는 노래 틀어놓고 창밖 보며 멍때리기... 완벽해 🎧')" class="p-4 bg-white hover:bg-forest hover:text-white rounded-2xl border-2 border-wood-light/50 shadow-sm transition-all active:scale-95 flex flex-col items-center gap-1.5 group cursor-pointer">
+                        <span class="text-3xl group-hover:scale-110 transition-transform">🎧</span>
+                        <span class="font-bold text-sm">노래듣기</span>
+                        <span class="text-xs opacity-75">+15% 여유</span>
+                    </button>
+
+                    <button onclick="feedRaccoon('꿀맛 낮잠', 20, '드르렁... 쿨... 지금 깨우면 진한 다크서클 너구리가 물지도 모름 💤')" class="p-4 bg-white hover:bg-forest hover:text-white rounded-2xl border-2 border-wood-light/50 shadow-sm transition-all active:scale-95 flex flex-col items-center gap-1.5 group cursor-pointer">
+                        <span class="text-3xl group-hover:scale-110 transition-transform">💤</span>
+                        <span class="font-bold text-sm">꿀맛 낮잠</span>
+                        <span class="text-xs opacity-75">+20% 여유</span>
+                    </button>
+
+                    <button onclick="feedRaccoon('펜돌리기 한 판', 10, '휘리릭! 오 방금 펜돌리기 콤보 꽤 부드럽게 성공했다! 🖊️')" class="col-span-2 sm:col-span-1 p-4 bg-white hover:bg-wood-dark hover:text-white rounded-2xl border-2 border-wood-light/50 shadow-sm transition-all active:scale-95 flex flex-col items-center gap-1.5 group cursor-pointer">
+                        <span class="text-3xl group-hover:scale-110 transition-transform">🖊️</span>
+                        <span class="font-bold text-sm">펜돌리기 한 판</span>
+                        <span class="text-xs opacity-75">+10% 여유</span>
+                    </button>
+                </div>
+
+                <!-- 초기화 버튼 -->
+                <div class="mt-6">
+                    <button onclick="resetHappiness()" class="text-xs text-wood underline hover:text-wood-dark cursor-pointer">
+                        게이지 다시 비우고 처음부터 여유 즐기기
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-wood-dark text-cream/80 py-8 mt-16 border-t border-wood">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-2">
+            <div class="text-2xl">🦝 🍇 🛏️ ☀️</div>
+            <p class="font-display text-lg text-cream">고등학교 2학년 이도훈 · 별명: 다크서클 너구리</p>
+            <p class="text-xs sm:text-sm text-cream/70">
+                "지금을 즐기자! 언젠가 적막한 시골에서 햇볕 쬐는 진정한 한량이 되는 그날까지."
+            </p>
+            <p class="text-xs text-cream/50 pt-2">
+                © 2026 Lee Do-hoon (Raccoon Edition). All Leisure Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 인터랙티브 스크립트 -->
+    <script>
+        // 1. 히어로 섹션 너구리 클릭 시 현실 고증 대사 변경
+        const heroQuotes = [
+            "어제 늦게 자서 진해진 거 아님, 원래 이럼 🦝",
+            "지금 내 영혼은 우리 집 침대에 있음 🛏️",
+            "지금을 즐기자! 급할수록 돌아가는 법이지 🍃",
+            "포도 한 송이만 있으면 세상이 아름다워 보여 🍇",
+            "훗날 적막한 시골 툇마루에서 햇볕 쬘 남자다 ☀️",
+            "쉬는 시간엔 역시 펜돌리기 연습이지 🖊️"
+        ];
+        let heroQuoteIdx = 0;
+
+        function triggerHeroRaccoonTalk() {
+            const bubble = document.getElementById('hero-bubble');
+            heroQuoteIdx = (heroQuoteIdx + 1) % heroQuotes.length;
+            bubble.style.opacity = '0';
+            bubble.style.transform = 'translate(-50%, -5px)';
+            
+            setTimeout(() => {
+                bubble.textContent = heroQuotes[heroQuoteIdx];
+                bubble.style.opacity = '1';
+                bubble.style.transform = 'translate(-50%, 0)';
+            }, 150);
+        }
+
+        // 2. 오늘의 한량 처방전 (총 30종의 풍성한 문구 데이터)
+        const leisureQuotes = [
+            { text: "\"지금을 즐기자! 내일의 걱정은 내일의 너구리에게 맡겨두면 그만이다.\"", tag: "#지금을즐기자 #핵심철학" },
+            { text: "\"지금 당장 우리 집 침대와 물아일체가 되시오. 이불 밖은 생각보다 춥고 바쁘다.\"", tag: "#우리집침대 #절대안식처" },
+            { text: "\"포도 한 알 입에 넣고, 세상 근심은 씨앗처럼 쿨하게 뱉어버리기.\"", tag: "#포도처방 #달콤한여유" },
+            { text: "\"다크서클은 피곤함의 증거가 아니라, 인생을 깊이 음미하는 한량의 훈장이다.\"", tag: "#다크서클너구리 #자부심" },
+            { text: "\"펜돌리기 연습도 손에 힘을 빼야 잘 돌아가듯, 인생도 힘을 빼야 부드럽게 굴러간다.\"", tag: "#펜돌리기철학 #힘빼기" },
+            { text: "\"오늘 할 일을 내일로 미루면, 오늘 하루가 이렇게나 평화롭고 고요하다.\"", tag: "#미루기의미학 #평화주의" },
+            { text: "\"아무것도 안 하고 그냥 드러누워 있는 시간은 낭비가 아니라 영혼의 광합성이다.\"", tag: "#드러눕기장인 #영혼충전" },
+            { text: "\"이어폰을 꽂고 좋아하는 노래를 틀면, 시끄러운 교실도 나만의 시골 툇마루가 된다.\"", tag: "#노래듣기 #나만의세계" },
+            { text: "\"구름이 흘러가는 데 이유가 없듯, 내가 창밖을 보며 멍때리는 데도 이유는 없다.\"", tag: "#멍때리기 #무념무상" },
+            { text: "\"뛰어가면 풍경을 놓치고, 걸어가면 땀이 나니, 그늘에 앉아 햇볕을 구경하는 게 상책이다.\"", tag: "#시골한량꿈나무 #느림의미학" },
+            { text: "\"낮잠 20분은 보약 한 첩보다 낫고, 주말 낮잠 2시간은 신선놀음보다 달콤하다.\"", tag: "#낮잠예찬 #합법적시간여행" },
+            { text: "\"산책할 때는 목적지를 정하지 마라. 발길 닿는 대로 걷다 보면 여유가 따라온다.\"", tag: "#무목적산책 #발길닿는대로" },
+            { text: "\"남들과 속도를 비교하지 마라. 너구리는 치타처럼 달리지 않아도 충분히 매력적이다.\"", tag: "#마이웨이 #너구리자존감" },
+            { text: "\"늦었다고 생각할 때가 진짜 늦은 거니까, 조급해하지 말고 차분히 한숨 자자.\"", tag: "#빠른포기빠른행복 #멘탈관리" },
+            { text: "\"적막한 시골 마당에서 햇볕 쬐는 날을 상상해보라. 지금의 스트레스는 바람결에 날아간다.\"", tag: "#미래비전 #시골한량" },
+            { text: "\"배고프면 포도를 먹고, 졸리면 자고, 심심하면 펜을 돌려라. 행복은 의외로 단순하다.\"", tag: "#단순한행복 #소확행" },
+            { text: "\"종소리가 울리면 1초도 망설이지 말고 쉼 모드로 전환하라. 휴식에도 타이밍이 있다.\"", tag: "#칼같은휴식 #고2생존법" },
+            { text: "\"완벽하지 않아도 괜찮다. 삐뚤빼뚤 돌아가는 펜도 결국엔 한 바퀴를 완주하니까.\"", tag: "#펜돌리기수련 #괜찮아" },
+            { text: "\"오늘 하루 숨 쉬고 맛있는 걸 먹었다면, 이미 너는 오늘의 할 일을 100% 해낸 것이다.\"", tag: "#존재자체로충분 #자기긍정" },
+            { text: "\"침대 위에서 뒹굴거리는 주말 오후는 돈으로도 살 수 없는 황금빛 여유다.\"", tag: "#침대성지 #주말의특권" },
+            { text: "\"세상이 너무 빠르게 돌아간다고 느껴질 땐, 그냥 제자리에 멈춰 서서 하늘을 한 번 올려다보자.\"", tag: "#하늘보기 #잠시멈춤" },
+            { text: "\"다크서클이 짙어졌다고 걱정 마라. 그만큼 네가 오늘 하루도 묵묵히 버텨냈다는 뜻이니까.\"", tag: "#너구리위로 #수고했어" },
+            { text: "\"복잡한 고민이 생길 땐 눈을 감고 5분만 멍때려 보라. 뇌에도 재부팅이 필요하다.\"", tag: "#뇌재부팅 #멍때리기효과" },
+            { text: "\"가장 훌륭한 한량은 남 눈치를 보지 않고 자기만의 평화를 지키는 사람이다.\"", tag: "#진정한한량 #평화수호" },
+            { text: "\"달콤한 포도 한 송이처럼, 너의 오늘 하루도 알알이 기분 좋은 순간들로 채워지길.\"", tag: "#포도같은하루 #응원처방" },
+            { text: "\"억지로 애쓰지 않아도 괜찮다. 물 흐르듯, 구름 가듯 자연스럽게 흘러가는 것이 최고다.\"", tag: "#순리대로 #자연스러운삶" },
+            { text: "\"지금 이 순간 즐겁지 않다면 미래의 행복도 멀어진다. 무조건 지금을 즐기자!\"", tag: "#현재충실 #지금을즐기자" },
+            { text: "\"이불을 턱 끝까지 끌어올리는 순간, 세상 모든 걱정으로부터 완벽히 로그아웃된다.\"", tag: "#이불속로그아웃 #안전지대" },
+            { text: "\"산책길에 부는 선선한 바람 한 줄기가 때로는 백 마디 위로보다 큰 힘이 된다.\"", tag: "#바람의위로 #산책힐링" },
+            { text: "\"고2의 시간도 언젠가는 웃으며 떠올릴 추억이 된다. 그러니 오늘도 너구리처럼 느긋하게!\"", tag: "#고2화이팅 #느긋한청춘" }
+        ];
+
+        let currentQuoteIndex = 0;
+        let savedQuotes = [];
+
+        function generateNewQuote() {
+            const quoteBox = document.getElementById('quote-box');
+            const quoteNumber = document.getElementById('quote-number');
+            const quoteText = document.getElementById('quote-text');
+            const quoteTag = document.getElementById('quote-tag');
+
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * leisureQuotes.length);
+            } while (newIndex === currentQuoteIndex && leisureQuotes.length > 1);
+            currentQuoteIndex = newIndex;
+
+            // 부드러운 전환 효과
+            quoteBox.style.opacity = '0.3';
+            quoteBox.style.transform = 'scale(0.97)';
+
+            setTimeout(() => {
+                const formattedNum = String(newIndex + 1).padStart(2, '0');
+                quoteNumber.textContent = `처방전 No. ${formattedNum} / ${leisureQuotes.length}`;
+                quoteText.textContent = leisureQuotes[newIndex].text;
+                quoteTag.textContent = leisureQuotes[newIndex].tag;
+                
+                quoteBox.style.opacity = '1';
+                quoteBox.style.transform = 'scale(1)';
+            }, 180);
+        }
+
+        // 토스트 알림 표시 함수
+        function showWisdomToast(message) {
+            const toast = document.getElementById('wisdom-toast');
+            toast.textContent = message;
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2200);
+        }
+
+        // 처방전 클립보드 복사 (execCommand 활용)
+        function copyCurrentQuote() {
+            const current = leisureQuotes[currentQuoteIndex];
+            const copyText = `[너구리 이도훈의 한량 처방전] ${current.text} ${current.tag}`;
+            
+            const tempInput = document.createElement('textarea');
+            tempInput.value = copyText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showWisdomToast("📋 처방전이 복사되었습니다! 친구에게도 여유를 나눠주세요.");
+            } catch (err) {
+                showWisdomToast("복사에 실패했습니다. 직접 드래그해서 복사해주세요!");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 처방전 즐겨찾기 저장
+        function saveFavoriteQuote() {
+            const current = leisureQuotes[currentQuoteIndex];
+            if (savedQuotes.some(q => q.text === current.text)) {
+                showWisdomToast("이미 보관함에 저장된 처방전입니다! ⭐");
+                return;
+            }
+            savedQuotes.push(current);
+            renderSavedQuotes();
+            showWisdomToast("⭐ 마음에 드는 처방전을 보관함에 저장했습니다!");
+        }
+
+        function renderSavedQuotes() {
+            const container = document.getElementById('saved-quotes-container');
+            const list = document.getElementById('saved-quotes-list');
+            
+            if (savedQuotes.length === 0) {
+                container.classList.add('hidden');
+                return;
+            }
+            
+            container.classList.remove('hidden');
+            list.innerHTML = savedQuotes.map((item, idx) => `
+                <li class="bg-cream/10 px-4 py-2.5 rounded-xl flex justify-between items-center gap-3">
+                    <span class="text-cream/95">${item.text}</span>
+                    <button onclick="removeFavoriteQuote(${idx})" class="text-xs text-cream/50 hover:text-white shrink-0 cursor-pointer">삭제</button>
+                </li>
+            `).join('');
+        }
+
+        function removeFavoriteQuote(index) {
+            savedQuotes.splice(index, 1);
+            renderSavedQuotes();
+        }
+
+        function clearFavoriteQuotes() {
+            savedQuotes = [];
+            renderSavedQuotes();
+        }
+
+        // 3. 도훈의 5대 여유 루틴 선택 인터랙션
+        const routineData = [
+            {
+                icon: "💤",
+                title: "여유 비법 01. 낮잠자기",
+                level: "힐링 충전 효율: ★★★★★ (최상)",
+                desc: "\"세상에서 가장 합법적이고 평화로운 시간 여행. 눈을 감았다 뜨면 피로는 사라지고 상쾌함만 남는다. 단, 다크서클은 원래 진한 거라 낮잠을 자도 그대로인 게 함정!\""
+            },
+            {
+                icon: "😶‍🌫️",
+                title: "여유 비법 02. 멍때리기",
+                level: "뇌 휴식 효율: ★★★★★ (최상)",
+                desc: "\"아무 생각 없이 허공이나 창밖 구름을 바라보는 고도의 정신 수양. 겉으로는 넋이 나간 너구리처럼 보일지 몰라도, 머릿속은 가장 평화롭게 정리되는 중이다.\""
+            },
+            {
+                icon: "🎧",
+                title: "여유 비법 03. 노래듣기",
+                level: "감성 충전 효율: ★★★★☆ (우수)",
+                desc: "\"이어폰을 꽂고 재생 버튼을 누르는 순간, 주변의 시끄러운 소음이 음소거된다. 잔잔한 멜로디와 함께라면 등하굣길도 나만의 힐링 타임으로 변신!\""
+            },
+            {
+                icon: "🚶",
+                title: "여유 비법 04. 산책하기",
+                level: "기분 전환 효율: ★★★★☆ (우수)",
+                desc: "\"빠르게 걷는 운동이 아니라, 동네 풍경 구경하며 세월아 네월아 걷는 진짜 산책. 선선한 바람을 맞으며 걷다 보면 훗날 시골 마을을 거니는 한량이 된 기분이 든다.\""
+            },
+            {
+                icon: "🛌",
+                title: "여유 비법 05. 그냥 드러누워있기",
+                level: "체력 보존 효율: ★★★★★ (극락)",
+                desc: "\"중력에 몸을 온전히 맡기는 가장 완벽한 자세. 특히 '우리 집 침대' 위에 대자로 드러누워 있을 때 비로소 '지금을 즐기자'는 철학이 완성된다.\""
+            }
+        ];
+
+        function selectRoutine(index) {
+            // 버튼 스타일 업데이트
+            for (let i = 0; i < 5; i++) {
+                const btn = document.getElementById(`routine-btn-${i}`);
+                if (i === index) {
+                    btn.classList.remove('bg-white', 'text-wood-dark', 'border-wood-light/50', 'hover:bg-sand');
+                    btn.classList.add('bg-forest', 'text-white', 'border-forest', 'shadow-md');
+                } else {
+                    btn.classList.add('bg-white', 'text-wood-dark', 'border-wood-light/50', 'hover:bg-sand');
+                    btn.classList.remove('bg-forest', 'text-white', 'border-forest', 'shadow-md');
+                }
+            }
+
+            // 상세 내용 업데이트
+            const data = routineData[index];
+            document.getElementById('routine-icon').textContent = data.icon;
+            document.getElementById('routine-title').textContent = data.title;
+            document.getElementById('routine-level').textContent = data.level;
+            document.getElementById('routine-desc').textContent = data.desc;
+        }
+
+        // 4. 고2 현실 목표: 펜돌리기 미니 인터랙션
+        const penOutcomes = [
+            "✨ 대성공! 엄지와 검지 사이를 매끄럽게 3연속 회전했습니다! (마스터에 한 걸음 더!)",
+            "💫 깔끔한 썸어라운드 성공! 옆자리 친구가 감탄하며 쳐다봅니다.",
+            "😅 앗, 마지막에 손끝에서 미끄러져 책상 위로 통통 튀었습니다. 다시 한 번!",
+            "🔥 초고속 무한 콤보 발동! 오늘 손가락 컨디션이 최상인데요?",
+            "🦝 느긋하게 한 바퀴 회전 성공! '역시 급하지 않게 돌려야 잘 돌아간다니까~'"
+        ];
+
+        function tryPenSpin() {
+            const penEl = document.getElementById('spinning-pen');
+            const msgEl = document.getElementById('pen-result-msg');
+            
+            // 애니메이션 재실행 트릭
+            penEl.classList.remove('animate-spin-pen');
+            void penEl.offsetWidth;
+            penEl.classList.add('animate-spin-pen');
+
+            const randomMsg = penOutcomes[Math.floor(Math.random() * penOutcomes.length)];
+            msgEl.textContent = "펜이 돌아가는 중... 🌀";
+            
+            setTimeout(() => {
+                msgEl.textContent = randomMsg;
+            }, 600);
+        }
+
+        // 5. 너구리에게 여유(간식/휴식) 주기 인터랙션
+        let happiness = 50;
+
+        function feedRaccoon(itemName, amount, reactionMsg) {
+            const scoreEl = document.getElementById('happiness-score');
+            const barEl = document.getElementById('happiness-bar');
+            const reactionEl = document.getElementById('feed-reaction');
+            const darkCircles = document.getElementById('raccoon-dark-circles');
+
+            happiness = Math.min(100, happiness + amount);
+            
+            scoreEl.textContent = happiness + '%';
+            barEl.style.width = happiness + '%';
+
+            // 여유 게이지가 85% 이상이면 다크서클이 살짝 연해지는 디테일
+            if (darkCircles) {
+                darkCircles.style.opacity = happiness >= 85 ? '0.65' : '1';
+            }
+
+            if (happiness >= 100) {
+                reactionEl.innerHTML = `
+                    <div class="text-center">
+                        <p class="font-display text-lg sm:text-xl text-forest-dark mb-1">🎊 여유 지수 100% 달성! 시골 툇마루 한량 모드 ON! 🎊</p>
+                        <p class="text-sm text-wood-dark">"포도 먹고 침대에 누우니 다크서클마저 옅어지는 기분... 지금을 즐기자!"</p>
+                    </div>
+                `;
+                barEl.classList.remove('from-forest-light', 'to-forest');
+                barEl.classList.add('from-grape-light', 'to-forest-dark');
+            } else {
+                reactionEl.innerHTML = `
+                    <p class="font-bold text-wood-dark text-base sm:text-lg">
+                        [${itemName} 충전!] "${reactionMsg}"
+                    </p>
+                `;
+            }
+        }
+
+        function resetHappiness() {
+            happiness = 50;
+            const scoreEl = document.getElementById('happiness-score');
+            const barEl = document.getElementById('happiness-bar');
+            const reactionEl = document.getElementById('feed-reaction');
+            const darkCircles = document.getElementById('raccoon-dark-circles');
+
+            scoreEl.textContent = '50%';
+            barEl.style.width = '50%';
+            barEl.classList.add('from-forest-light', 'to-forest');
+            barEl.classList.remove('from-grape-light', 'to-forest-dark');
+            
+            if (darkCircles) {
+                darkCircles.style.opacity = '1';
+            }
+
+            reactionEl.innerHTML = `
+                <p class="font-bold text-wood-dark text-base sm:text-lg">
+                    "다시 적당히 여유로운 상태(50%)로 돌아왔다. 다크서클도 원상복구 완료! 🦝"
+                </p>
+            `;
+        }
+    </script>
+</body>
+</html>
